@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -14,25 +15,16 @@ using ChampionsCompanion.Core.Model;
 using System.Collections.ObjectModel;
 using ChampionsCompanion.Core.Data.InMemory;
 
-
 namespace ChampionsCompanion.App.Pages
 {
-    /// <summary>
-    /// Lógica de interacción para NewCard.xaml
-    /// </summary>
     public partial class NewCard : Page
     {
         Card carta = null;
         Card aux_card = null;
 
-        
         public NewCard(Card carta_arg)
         {
-            
             InitializeComponent();
-
-
-
 
             List<String> costos = new List<String>();
             costos.Add("---");
@@ -49,16 +41,11 @@ namespace ChampionsCompanion.App.Pages
             cbHero.ItemsSource = AppServices.Heros.getAll();
             cbAspect.ItemsSource = AppServices.Aspects.GetAll();
 
-
             if (carta_arg != null)
             {
                 carta = carta_arg;
 
-                
-
                 loadCardData();
-
-                loadCardPreview();
             }
             else
             {
@@ -66,12 +53,10 @@ namespace ChampionsCompanion.App.Pages
                 txtCode.IsEnabled = true;
                 cbCost.SelectedItem = "---";
             }
-
         }
 
         private void loadCardData()
         {
-
             txtTitle.Text = carta.Title;
             txtSubtitle.Text = carta.Subtitle;
             txtCode.Text = carta.Code;
@@ -81,49 +66,31 @@ namespace ChampionsCompanion.App.Pages
             cbAspect.SelectedItem = carta.Aspect;
             cbHero.SelectedItem = carta.Hero;
 
-            // Cost and resources
             cbCost.SelectedItem = carta.CostText;
 
-            if(carta.ResourceEnergy == null)
-            {
+            if (carta.ResourceEnergy == null)
                 txtEnergy.Text = "0";
-            }
             else
-            {
                 txtEnergy.Text = carta.ResourceEnergy?.ToString();
-            }
 
             if (carta.ResourcePhysical == null)
-            {
                 txtPhysical.Text = "0";
-            }
             else
-            {
                 txtPhysical.Text = carta.ResourcePhysical?.ToString();
-            }
 
             if (carta.ResourceMental == null)
-            {
                 txtMental.Text = "0";
-            }
             else
-            {
                 txtMental.Text = carta.ResourceMental?.ToString();
-            }
 
             if (carta.ResourceWild == null)
-            {
                 txtWild.Text = "0";
-            }
             else
-            {
                 txtWild.Text = carta.ResourceWild?.ToString();
-            }
 
             tgbtnUnique.IsChecked = carta.IsUnique;
 
-            // Ally stats
-            if (carta.Type.Name.CompareTo("Ally") == 0)
+            if (carta.Type?.Name == "Ally")
             {
                 if (carta.Attack == null)
                     txtAtkCost.Text = "0";
@@ -150,9 +117,6 @@ namespace ChampionsCompanion.App.Pages
                 else
                     txtHp.Text = carta.Health.ToString();
             }
-
-            
-
             else
             {
                 txtAtkCost.Text = "";
@@ -163,18 +127,13 @@ namespace ChampionsCompanion.App.Pages
 
                 brAllyStats.Visibility = Visibility.Collapsed;
             }
-            
 
-            // Deck building
-            
             txtDeckLimit.Text = carta.DeckLimit?.ToString();
 
-            // Text
             txtTraits.Text = carta.Traits;
             txtRules.Text = carta.Text;
             TxtFlavour.Text = carta.Flavor;
 
-            // Image
             if (!string.IsNullOrEmpty(carta.ImagePath))
             {
                 imgCard.Source = new BitmapImage(
@@ -191,39 +150,12 @@ namespace ChampionsCompanion.App.Pages
             else
             {
                 txtDeckLimit.IsEnabled = true;
-
             }
-
-        }
-
-        private void loadCardPreview()
-        {
-            imgPrev.Source = new BitmapImage(
-                new Uri(carta.ImagePath, UriKind.Relative));
-
-            lbTitle.Content = carta.Title+" - "+carta.Id;
-            lbPrevTitle.Content = "● "+carta.Title;
-            lbPrevSubTitle.Content = " " + carta.Subtitle;
-
-            lbPrevCost.Content = "Cost "+carta.Cost + " ";
-            lbPrevType.Content = carta.Type.Name + " ";
-            lbPrevAspect.Content = carta.Aspect.Name + " ";
-            
-
-            lbPrevAtk.Content = carta.Attack;
-            lbPrevTHW.Content = carta.Thwart;
-            lbPrevHP.Content = carta.Health;
-
-            lbPrevTraits.Content = carta.Traits;
-
-            lbPrevText.Content = carta.Text;
-            lbPrevFlavor.Content = carta.Flavor;
-            
         }
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            
+
         }
 
         private void btReturn_Click(object sender, RoutedEventArgs e)
@@ -324,9 +256,6 @@ namespace ChampionsCompanion.App.Pages
             {
                 aux_card.Cost = null;
             }
-
-            qt_errors += pujaResources();
-            qt_errors += pujaAllyStats();
 
             return qt_errors;
         }
@@ -558,49 +487,37 @@ namespace ChampionsCompanion.App.Pages
             return qt_errors;
         }
 
-        private void pujaText()
+        private int pujaText()
         {
             aux_card.Traits = txtTraits.Text;
             aux_card.Text = txtRules.Text;
             aux_card.Flavor = TxtFlavour.Text;
+
+            return 0;
         }
 
         private void btSave_Click(object sender, RoutedEventArgs e)
         {
             int qt_errors = 0;
 
-            
-
-
-
-            if (carta != null) { 
+            if (carta != null)
+            {
                 aux_card = carta;
             }
             else
             {
                 aux_card = new Card();
-                
-
             }
 
             qt_errors += pujaIdentity();
-
             qt_errors += pujaClass();
-
             qt_errors += pujaResources();
-
             qt_errors += pujaAllyStats();
-
             qt_errors += pujaDeckBuilding();
-
-            pujaText();
-
+            qt_errors += pujaText();
 
             if (qt_errors == 0)
             {
-                
-
-
                 if (carta != null)
                 {
                     AppServices.Cards.Update(aux_card);
@@ -609,27 +526,30 @@ namespace ChampionsCompanion.App.Pages
                 {
                     AppServices.Cards.Add(aux_card);
                 }
+
                 NavigationService.Navigate(new CardsPage());
             }
             else
             {
-                if(qt_errors == 1)lbErrorToFix.Content = qt_errors + " error to fix before saving";
-                else lbErrorToFix.Content = qt_errors + " errors to fix before saving";
+                if (qt_errors == 1)
+                    lbErrorToFix.Content = qt_errors + " error to fix before saving";
+                else
+                    lbErrorToFix.Content = qt_errors + " errors to fix before saving";
             }
-
         }
 
         private void cbAspect_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (cbAspect.SelectedItem != null && cbAspect.IsLoaded && cbAspect.HasItems)
             {
-                if ((cbAspect.SelectedItem as Aspect).Name.CompareTo("Hero") == 0) { 
+                if ((cbAspect.SelectedItem as Aspect).Name.CompareTo("Hero") == 0)
+                {
                     cbHero.IsEnabled = true;
                 }
                 else
                 {
                     cbHero.SelectedItem = null;
-                    cbHero.IsEnabled=false;
+                    cbHero.IsEnabled = false;
                 }
             }
         }
@@ -644,9 +564,37 @@ namespace ChampionsCompanion.App.Pages
             else
             {
                 txtDeckLimit.IsEnabled = true;
-                
             }
-                
+        }
+
+        private void cbType_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cbType.HasItems && cbType.IsLoaded && cbType.SelectedItem != null)
+            {
+                if ((cbType.SelectedItem as CardType).Name.CompareTo("Ally") == 0)
+                {
+                    txtAtkCost.Text = "0";
+                    txtArkDmg.Text = "0";
+
+                    txtThwCost.Text = "0";
+
+                    txtThwDmg.Text = "0";
+
+                    txtHp.Text = "0";
+
+                    brAllyStats.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    txtAtkCost.Text = "";
+                    txtArkDmg.Text = "";
+                    txtThwCost.Text = "";
+                    txtThwDmg.Text = "";
+                    txtHp.Text = "";
+
+                    brAllyStats.Visibility = Visibility.Collapsed;
+                }
+            }
         }
     }
 }

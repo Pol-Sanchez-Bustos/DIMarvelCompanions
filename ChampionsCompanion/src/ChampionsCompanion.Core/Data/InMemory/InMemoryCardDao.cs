@@ -91,17 +91,13 @@ public class InMemoryCardDao : ICardDao
 
     public void Update(Card carta)
     {
-        Card carta_memoria = _store.Cards.FirstOrDefault(c => c.Id == carta.Id);
+        int index = _store.Cards.FindIndex(c => c.Id == carta.Id);
 
-        if (carta_memoria != null)
+        if (index != -1)
         {
-            // Actualizar las propiedades
-            carta_memoria = carta;
-
+            _store.Cards[index] = carta;
             _store.Link();
         }
     }
-
-    // TODO: implement the other methods of ICardDao. After a change that adds or modifies
-    // a card, call _store.Link() so its Aspect, Type, Pack and Hero references are set.
 }
+
