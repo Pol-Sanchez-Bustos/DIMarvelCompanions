@@ -14,9 +14,11 @@ public static class CardQueries
     /// no reprints, no identity cards.
     /// </summary>
     public static readonly Expression<Func<Card, bool>> IsPlayerCard = c =>
-        Aspect.PlayerCodes.Contains(c.Aspect.Code) &&
-        !c.IsHidden &&
-        c.DuplicateOfId == null &&
-        c.Type.Code != CardType.Hero &&
-        c.Type.Code != CardType.AlterEgo;
+    c.Aspect != null &&
+    c.Type != null &&
+    Aspect.PlayerCodes.Contains(c.Aspect.Code) &&
+    !c.IsHidden &&
+    c.DuplicateOfId == null &&
+    c.Type.Code != CardType.Hero &&
+    c.Type.Code != CardType.AlterEgo;
 }

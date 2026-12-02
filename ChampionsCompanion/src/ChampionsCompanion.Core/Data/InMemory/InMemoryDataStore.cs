@@ -35,10 +35,12 @@ public class InMemoryDataStore
     {
         foreach (var card in Cards)
         {
-            card.Type = CardTypes.First(t => t.Id == card.TypeId);
-            card.Aspect = Aspects.First(a => a.Id == card.AspectId);
-            card.Pack = Packs.First(p => p.Id == card.PackId);
-            card.Hero = card.HeroId == null ? null : Heroes.First(h => h.Id == card.HeroId);
+            card.Type = CardTypes.FirstOrDefault(t => t.Id == card.TypeId);
+            card.Aspect = Aspects.FirstOrDefault(a => a.Id == card.AspectId);
+            card.Pack = Packs.FirstOrDefault(p => p.Id == card.PackId);
+            card.Hero = card.HeroId == null
+                ? null
+                : Heroes.FirstOrDefault(h => h.Id == card.HeroId);
         }
 
         foreach (var hero in Heroes)
@@ -48,13 +50,17 @@ public class InMemoryDataStore
 
         foreach (var deck in Decks)
         {
-            deck.Hero = Heroes.First(h => h.Id == deck.HeroId);
-            deck.Aspect = deck.AspectId == null ? null : Aspects.First(a => a.Id == deck.AspectId);
+            deck.Hero = Heroes.FirstOrDefault(h => h.Id == deck.HeroId);
+
+            deck.Aspect = deck.AspectId == null
+                ? null
+                : Aspects.FirstOrDefault(a => a.Id == deck.AspectId);
+
             foreach (var slot in deck.Slots)
             {
                 slot.DeckId = deck.Id;
                 slot.Deck = deck;
-                slot.Card = Cards.First(c => c.Id == slot.CardId);
+                slot.Card = Cards.FirstOrDefault(c => c.Id == slot.CardId);
             }
         }
     }

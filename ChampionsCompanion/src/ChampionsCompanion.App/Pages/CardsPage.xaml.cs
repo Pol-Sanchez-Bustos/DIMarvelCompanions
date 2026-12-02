@@ -18,8 +18,21 @@ public partial class CardsPage : Page
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         // Pages never create DAOs: they use the ones in AppServices.
+        
         var cards = AppServices.Cards.GetAll();
-        StatusText.Text = $"{cards.Count} player cards loaded. First one: {cards[0]} ({cards[0].Aspect.Name} {cards[0].Type.Name}).";
+
+        if (cards.Count > 0)
+        {
+            Card primera = cards[0];
+
+            StatusText.Text = $"{cards.Count} player cards loaded. First one: {primera} " +
+                              $"({primera.Aspect?.Name ?? "Sin aspecto"} " +
+                              $"{primera.Type?.Name ?? "Sin tipo"}).";
+        }
+        else
+        {
+            StatusText.Text = "No player cards loaded.";
+        }
 
 
         cards = AppServices.Cards.GetAll();

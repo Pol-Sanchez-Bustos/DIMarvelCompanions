@@ -180,7 +180,7 @@ namespace ChampionsCompanion.App.Pages
 
             if (carta == null)
             {
-                if (txtCode.Text.CompareTo("") != 0)
+                if (txtCode.Text != "")
                 {
                     aux_card.Code = txtCode.Text;
                 }
@@ -191,7 +191,7 @@ namespace ChampionsCompanion.App.Pages
                 }
             }
 
-            if (txtTitle.Text.CompareTo("") != 0)
+            if (txtTitle.Text != "")
             {
                 aux_card.Title = txtTitle.Text;
             }
@@ -201,41 +201,58 @@ namespace ChampionsCompanion.App.Pages
                 qt_errors++;
             }
 
-            if (txtSubtitle.Text.CompareTo("") != 0)
+            if (txtSubtitle.Text != "")
             {
                 aux_card.Subtitle = txtSubtitle.Text;
             }
 
-            if (cbPack.SelectedItem != null)
+            if (cbPack.SelectedItem is Pack pack)
             {
-                aux_card.Pack = cbPack.SelectedItem as Pack;
+                aux_card.Pack = pack;
+                aux_card.PackId = pack.Id;
             }
-            else qt_errors++;
-
-            if (cbType.SelectedItem != null)
+            else
             {
-                aux_card.Type = cbType.SelectedItem as CardType;
+                qt_errors++;
             }
-            else qt_errors++;
 
-            if (cbAspect.SelectedItem != null)
+            if (cbType.SelectedItem is CardType type)
             {
-                aux_card.Aspect = cbAspect.SelectedItem as Aspect;
+                aux_card.Type = type;
+                aux_card.TypeId = type.Id;
+            }
+            else
+            {
+                qt_errors++;
+            }
 
-                if ((cbAspect.SelectedItem as Aspect).Name.CompareTo("Hero") == 0)
+            if (cbAspect.SelectedItem is Aspect aspect)
+            {
+                aux_card.Aspect = aspect;
+                aux_card.AspectId = aspect.Id;
+
+                if (aspect.Name == "Hero")
                 {
-                    if (cbHero.SelectedItem != null)
+                    if (cbHero.SelectedItem is Hero hero)
                     {
-                        aux_card.Hero = cbHero.SelectedItem as Hero;
+                        aux_card.Hero = hero;
+                        aux_card.HeroId = hero.Id;
                     }
-                    else qt_errors++;
+                    else
+                    {
+                        qt_errors++;
+                    }
                 }
                 else
                 {
                     aux_card.Hero = null;
+                    aux_card.HeroId = null;
                 }
             }
-            else qt_errors++;
+            else
+            {
+                qt_errors++;
+            }
 
             aux_card.IsUnique = tgbtnUnique.IsChecked == true;
 
@@ -583,6 +600,7 @@ namespace ChampionsCompanion.App.Pages
                     txtHp.Text = "0";
 
                     brAllyStats.Visibility = Visibility.Visible;
+                    stckStats.Visibility = Visibility.Visible;
                 }
                 else
                 {
@@ -593,6 +611,7 @@ namespace ChampionsCompanion.App.Pages
                     txtHp.Text = "";
 
                     brAllyStats.Visibility = Visibility.Collapsed;
+                    stckStats.Visibility = Visibility.Collapsed;
                 }
             }
         }
