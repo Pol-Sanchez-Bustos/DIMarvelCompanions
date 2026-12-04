@@ -28,6 +28,18 @@
 
     </Page.Resources>
 
+    <Page.Background>
+        <VisualBrush Stretch="UniformToFill" >
+            <VisualBrush.Visual>
+                <Image Source="/Images/nebula_background.jpg">
+                    <Image.Effect>
+                        <BlurEffect></BlurEffect>
+                    </Image.Effect>
+                </Image>
+            </VisualBrush.Visual>
+        </VisualBrush>
+    </Page.Background>
+
     <Grid Margin="20">
 
         <Grid.RowDefinitions>
@@ -49,15 +61,17 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel Orientation="Horizontal">
-                <Button x:Name="btReturn" Margin="0,0,15,0">Return</Button>
+                <Button Click="btReturn_Click" x:Name="btReturn" Margin="0,0,15,0">Return</Button>
                 <Label FontSize="28" FontWeight="SemiBold" Foreground="White">Edit deck</Label>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button x:Name="btCancel" Style="{StaticResource btDeck}">Cancel</Button>
-                <Button x:Name="btSave">Save</Button>
+                <Button Click="btCancel_Click" x:Name="btCancel" Style="{StaticResource btDeck}">Cancel</Button>
+                <Button Click="btSave_Click" x:Name="btSave">Save</Button>
             </StackPanel>
         </Grid>
+        
+        
 
         <Border Grid.Row="1" Grid.ColumnSpan="2" Background="{StaticResource PanelBrush}" CornerRadius="15" Padding="20" Margin="0,0,0,15">
             <Grid>
@@ -85,23 +99,23 @@
 
                 <StackPanel Grid.Column="2" Grid.Row="1" Margin="0,0,15,0" VerticalAlignment="Bottom">
                     <Label>Hero *</Label>
-                    <ComboBox x:Name="cbHero"></ComboBox>
+                    <ComboBox SelectionChanged="cbHero_SelectionChanged" x:Name="cbHero"></ComboBox>
                 </StackPanel>
 
                 <StackPanel Grid.Column="3" Grid.Row="1" VerticalAlignment="Bottom">
                     <Label>Aspect *</Label>
                     <StackPanel Orientation="Horizontal">
-                        <ToggleButton x:Name="rbJustice" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="2">Justice</ToggleButton>
-                        <ToggleButton x:Name="rbAggression" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="2">Aggression</ToggleButton>
-                        <ToggleButton x:Name="rbProtection" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="2">Protection</ToggleButton>
-                        <ToggleButton x:Name="rbLeadership" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="2">Leadership</ToggleButton>
+                        <ToggleButton x:Name="rbJustice" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="2" Click="rbAspect_Click">Justice</ToggleButton>
+                        <ToggleButton x:Name="rbAggression" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="2" Click="rbAspect_Click">Aggression</ToggleButton>
+                        <ToggleButton x:Name="rbProtection" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="2" Click="rbAspect_Click">Protection</ToggleButton>
+                        <ToggleButton x:Name="rbLeadership" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="2" Click="rbAspect_Click">Leadership</ToggleButton>
                     </StackPanel>
                 </StackPanel>
 
             </Grid>
         </Border>
 
-        <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#3C3520" CornerRadius="8" Padding="16" Margin="0,0,0,15">
+        <Border x:Name="bdProgres" Grid.Row="2" Grid.ColumnSpan="2" Background="#3C3520" CornerRadius="8" Padding="16" Margin="0,0,0,15">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"></ColumnDefinition>
@@ -116,10 +130,10 @@
                     <Label FontSize="13" Foreground="White" VerticalAlignment="Center" Margin="5,0,0,0">/ 40–50 cards</Label>
                 </StackPanel>
 
-                <ProgressBar x:Name="pbDeckProgress" Grid.Column="2" Minimum="0" Maximum="50" Value="0" Height="7" VerticalAlignment="Center" Margin="20,0" Background="#514D3C" Foreground="#F5D95C" BorderThickness="0"></ProgressBar>
+                <ProgressBar x:Name="pbDeckProgress" Grid.Column="2" Minimum="0" Maximum="50" Value="0" Height="7" VerticalAlignment="Center" Margin="20,0" Background="{StaticResource StatusBadBackground}" Foreground="{StaticResource StatusBadForeground}" BorderThickness="0"></ProgressBar>
 
-                <Border Grid.Column="3" Background="#51451F" CornerRadius="15" Padding="10,5" VerticalAlignment="Center" Margin="0,0,15,0">
-                    <Label x:Name="lbDeckStatus" Foreground="#F5D95C" FontWeight="Bold" FontSize="11">Incomplete</Label>
+                <Border x:Name="bdDeckStatus" Grid.Column="3" Background="{StaticResource StatusBadBackground}" CornerRadius="15" Padding="10,5" VerticalAlignment="Center" Margin="0,0,15,0">
+                    <Label x:Name="lbDeckStatus" Foreground="{StaticResource StatusBadForeground}" FontWeight="Bold" FontSize="11">Incomplete</Label>
                 </Border>
 
                 <Label x:Name="lbDeckValidation" Grid.Column="4" Foreground="#E5DCC3" FontSize="12" VerticalAlignment="Center">S2: 0 cards. Add at least 40 more.</Label>
@@ -165,17 +179,17 @@
 
                         <StackPanel Grid.Column="0" Margin="0,0,10,0">
                             <Label>Name</Label>
-                            <TextBox x:Name="txtSearch" ToolTip="Search cards"></TextBox>
+                            <TextBox x:Name="txtSearch" ToolTip="Search cards" KeyDown="txtSearch_KeyDown"></TextBox>
                         </StackPanel>
 
                         <StackPanel Grid.Column="1" Margin="0,0,10,0">
                             <Label>Type</Label>
-                            <ComboBox x:Name="cbType"></ComboBox>
+                            <ComboBox x:Name="cbType" SelectionChanged="cbFiltre_SelectionChanged"></ComboBox>
                         </StackPanel>
 
                         <StackPanel Grid.Column="2">
                             <Label>Cost</Label>
-                            <ComboBox x:Name="cbCost"></ComboBox>
+                            <ComboBox x:Name="cbCost" SelectionChanged="cbFiltre_SelectionChanged"></ComboBox>
                         </StackPanel>
 
                     </Grid>
@@ -183,7 +197,7 @@
                     <ListView x:Name="lstAvailableCards" Grid.Row="2" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch">
                         <ListView.ItemTemplate>
                             <DataTemplate>
-                                <controls:CardListItem></controls:CardListItem>
+                                <controls:CardListItem DeckData="{Binding MazoActual, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" AddRequested="CardListItem_AddRequested"></controls:CardListItem>
                             </DataTemplate>
                         </ListView.ItemTemplate>
                     </ListView>
@@ -241,7 +255,7 @@
                         <ListView x:Name="lstDeckAllies" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch">
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <controls:DeckCardListItem AddRequested="DeckCardListItem_AddRequested" RemoveRequested="DeckCardListItem_RemoveRequested"></controls:DeckCardListItem>
+                                    <controls:DeckCardListItem DeckData="{Binding MazoActual, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" AddRequested="DeckCardListItem_AddRequested" RemoveRequested="DeckCardListItem_RemoveRequested"></controls:DeckCardListItem>
                                 </DataTemplate>
                             </ListView.ItemTemplate>
                         </ListView>
@@ -251,7 +265,7 @@
                         <ListView x:Name="lstDeckEvents" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch">
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <controls:DeckCardListItem AddRequested="DeckCardListItem_AddRequested" RemoveRequested="DeckCardListItem_RemoveRequested"></controls:DeckCardListItem>
+                                    <controls:DeckCardListItem DeckData="{Binding MazoActual, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" AddRequested="DeckCardListItem_AddRequested" RemoveRequested="DeckCardListItem_RemoveRequested"></controls:DeckCardListItem>
                                 </DataTemplate>
                             </ListView.ItemTemplate>
                         </ListView>
@@ -261,7 +275,7 @@
                         <ListView x:Name="lstDeckUpgrades" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch">
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <controls:DeckCardListItem AddRequested="DeckCardListItem_AddRequested" RemoveRequested="DeckCardListItem_RemoveRequested"></controls:DeckCardListItem>
+                                    <controls:DeckCardListItem DeckData="{Binding MazoActual, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" AddRequested="DeckCardListItem_AddRequested" RemoveRequested="DeckCardListItem_RemoveRequested"></controls:DeckCardListItem>
                                 </DataTemplate>
                             </ListView.ItemTemplate>
                         </ListView>
@@ -271,7 +285,7 @@
                         <ListView x:Name="lstDeckOthers" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch">
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <controls:DeckCardListItem AddRequested="DeckCardListItem_AddRequested" RemoveRequested="DeckCardListItem_RemoveRequested"></controls:DeckCardListItem>
+                                    <controls:DeckCardListItem DeckData="{Binding MazoActual, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" AddRequested="DeckCardListItem_AddRequested" RemoveRequested="DeckCardListItem_RemoveRequested"></controls:DeckCardListItem>
                                 </DataTemplate>
                             </ListView.ItemTemplate>
                         </ListView>

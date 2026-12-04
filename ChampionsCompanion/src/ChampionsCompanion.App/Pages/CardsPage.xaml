@@ -21,7 +21,7 @@
     <Page.Background>
         <VisualBrush Stretch="UniformToFill" >
             <VisualBrush.Visual>
-                <Image Source="C:\Users\Aleix Masip\Documents\Repos\DI\Practica 1\ChampionsCompanion\src\ChampionsCompanion.App\Images\nebula_background.jpg">
+                <Image Source="/Images/nebula_background.jpg">
                     <Image.Effect>
                         <BlurEffect></BlurEffect>
                     </Image.Effect>
@@ -77,10 +77,11 @@
             <ComboBox x:Name="cbHero" Grid.Column="5" Grid.Row="1" IsEnabled="False" Style="{StaticResource cbFiltres}" SelectionChanged="cbSelectionChanged"></ComboBox>
         </Grid>
         <Label x:Name="lbCardCount"></Label>
-        <DataGrid x:Name="dtgCards" AutoGenerateColumns="False" ScrollViewer.VerticalScrollBarVisibility="Visible">
+        <DataGrid x:Name="dtgCards" AutoGenerateColumns="False" SelectionChanged="dtgCards_SelectionChanged" HorizontalAlignment="Stretch" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource PanelBorderBrush}"
+                  BorderThickness="1" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource PanelBorderBrush}">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="#" Binding="{Binding Id}"></DataGridTextColumn>
-                <DataGridTemplateColumn Header="Name">
+                <DataGridTextColumn Header="#" Binding="{Binding Id}" Width="1*"></DataGridTextColumn>
+                <DataGridTemplateColumn Header="Name" Width="3*">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal" >
@@ -94,9 +95,9 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                
-                <DataGridTextColumn Header="Type" Binding="{Binding Type}"></DataGridTextColumn>
-                <DataGridTemplateColumn Header="Unique">
+
+                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="1*"></DataGridTextColumn>
+                <DataGridTemplateColumn Header="Aspect" Width="2*">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Border Padding="8,4"
@@ -145,23 +146,23 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                
-                
-                <DataGridTemplateColumn Header="Cost">
+
+
+                <DataGridTemplateColumn Header="Cost" Width="auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Cost, TargetNullValue='---'}"></TextBlock>
+                            <TextBlock Text="{Binding Cost, TargetNullValue='---'}" HorizontalAlignment="Right"></TextBlock>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTextColumn Header="Traits" Binding="{Binding Traits}"></DataGridTextColumn>
-                
-                <DataGridTextColumn Header="Hero" Binding="{Binding Hero}"></DataGridTextColumn>
-                <DataGridTextColumn Header="Pack" Binding="{Binding Pack}"></DataGridTextColumn>
-                
-                
-                <DataGridTemplateColumn Header="Unique">
+                <DataGridTextColumn Header="Traits" Binding="{Binding Traits}" Width="3*"></DataGridTextColumn>
+
+                <DataGridTextColumn Header="Hero" Binding="{Binding Hero}" Width="1*"></DataGridTextColumn>
+                <DataGridTextColumn Header="Pack" Binding="{Binding Pack}" Width="1*"></DataGridTextColumn>
+
+
+                <DataGridTemplateColumn Header="Unique" Width="1*">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="●" HorizontalAlignment="Center" Foreground="{StaticResource AccentBrush}">
@@ -188,7 +189,7 @@
 
 
 
-        <ListView x:Name="lsvCards" ScrollViewer.VerticalScrollBarVisibility="Visible" Visibility="Collapsed" Background="Transparent" BorderBrush="Transparent">
+        <ListView x:Name="lsvCards" ScrollViewer.VerticalScrollBarVisibility="Visible" Visibility="Collapsed" Background="Transparent" BorderBrush="Transparent" SelectionChanged="lsvCards_SelectionChanged">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"></Setter>
@@ -300,7 +301,5 @@
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
-
-        <!-- TODO C.1: filters, grid mode (DataGrid) and card mode (ListView + CardView custom control). -->
     </StackPanel>
 </Page>

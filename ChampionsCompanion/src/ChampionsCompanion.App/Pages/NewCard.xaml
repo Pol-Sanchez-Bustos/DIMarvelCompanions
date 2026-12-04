@@ -34,6 +34,18 @@
 
     </Page.Resources>
 
+    <Page.Background>
+        <VisualBrush Stretch="UniformToFill" >
+            <VisualBrush.Visual>
+                <Image Source="/Images/nebula_background.jpg">
+                    <Image.Effect>
+                        <BlurEffect></BlurEffect>
+                    </Image.Effect>
+                </Image>
+            </VisualBrush.Visual>
+        </VisualBrush>
+    </Page.Background>
+    
     <Grid Margin="20">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="8*"></ColumnDefinition>

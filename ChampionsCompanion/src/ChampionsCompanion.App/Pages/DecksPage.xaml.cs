@@ -130,11 +130,25 @@ public partial class DecksPage : Page
 
     private void btEdit_Click(object sender, RoutedEventArgs e)
     {
-        NavigationService.Navigate(new NewDeck(lsvDecks.SelectedItem as Deck));
+        Button button = sender as Button;
+        Deck deck = button.DataContext as Deck;
+
+
+        NavigationService.Navigate(new NewDeck(deck));
     }
 
     private void btDelete_Click(object sender, RoutedEventArgs e)
     {
+        Button button = sender as Button;
+        Deck deck = button.DataContext as Deck;
 
+        if (deck == null)
+            return;
+
+        AppServices.Decks.Delete(deck);
+
+        filtrarDecks();
+
+        lbDeckCount.Content = decks_filter.Count + " decks";
     }
 }

@@ -180,14 +180,7 @@ public partial class CardsPage : Page
 
     private void btNewCard_Click(object sender, RoutedEventArgs e)
     {
-
-        Card carta = null;
-        if(dtgCards.IsLoaded == true && dtgCards.HasItems)
-        {
-            if (dtgCards.SelectedItem != null) carta = dtgCards.SelectedItem as Card;
-        }
-        
-        NavigationService.Navigate(new NewCard(carta));
+        NavigationService.Navigate(new NewCard(null));
     }
 
     
@@ -196,6 +189,26 @@ public partial class CardsPage : Page
     {
         if(e.Key == Key.Enter) {
             filtrarCartes();
+        }
+    }
+
+    private void dtgCards_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if(dtgCards.IsLoaded && dtgCards.HasItems && dtgCards.SelectedItem != null)
+        {
+            Card carta = dtgCards.SelectedItem as Card;
+
+            NavigationService.Navigate(new NewCard(carta));
+        }
+    }
+
+    private void lsvCards_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (lsvCards.IsLoaded && lsvCards.HasItems && lsvCards.SelectedItem != null)
+        {
+            Card carta = lsvCards.SelectedItem as Card;
+
+            NavigationService.Navigate(new NewCard(carta));
         }
     }
 }

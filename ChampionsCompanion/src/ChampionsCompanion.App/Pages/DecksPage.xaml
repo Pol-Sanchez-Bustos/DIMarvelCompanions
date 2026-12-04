@@ -18,7 +18,7 @@
     <Page.Background>
         <VisualBrush Stretch="UniformToFill" >
             <VisualBrush.Visual>
-                <Image Source="C:\Users\Aleix Masip\Documents\Repos\DI\Practica 1\ChampionsCompanion\src\ChampionsCompanion.App\Images\nebula_background.jpg">
+                <Image Source="/Images/nebula_background.jpg">
                     <Image.Effect>
                         <BlurEffect></BlurEffect>
                     </Image.Effect>
@@ -99,8 +99,7 @@
                                 <Label Content="{Binding Name}"></Label>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                                     <Label Content="{Binding Title}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource DimTextBrush}"></Label>
-                                    <Label Foreground="{StaticResource DimTextBrush}">-</Label>
-                                    <Label Content="{Binding Subtitle}" Foreground="{StaticResource DimTextBrush}" Margin="10,0,0,0"></Label>
+                                    <Label Foreground="{StaticResource DimTextBrush}" Content="{Binding Hero.Name}"></Label>
                                 </StackPanel>
                             </StackPanel>
 
@@ -136,9 +135,9 @@
                             <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
                                 <Label Content="{Binding CardCount}" FontWeight="Bold"></Label>
                                 <Label>/</Label>
-                                <Label Content="{Binding MinCards}"></Label>
+                                <Label>40</Label>
                                 <Label>-</Label>
-                                <Label Content="{Binding MaxCards}"></Label>
+                                <Label>50</Label>
                             </StackPanel>
 
                             <Border Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Left" CornerRadius="15">

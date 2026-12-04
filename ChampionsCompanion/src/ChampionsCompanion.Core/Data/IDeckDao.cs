@@ -12,4 +12,5 @@ public interface IDeckDao
 
     public void Add(Deck deck);
     public void Update(Deck deck);
+    void Delete(Deck deck);
 }

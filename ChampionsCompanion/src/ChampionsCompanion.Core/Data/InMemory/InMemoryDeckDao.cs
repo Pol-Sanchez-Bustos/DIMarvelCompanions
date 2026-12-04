@@ -70,7 +70,20 @@ public class InMemoryDeckDao : IDeckDao
 
     public void Add(Deck deck)
     {
+        if (deck == null)
+            return;
+
         deck.Id = _store.NextDeckId();
+
+        // Asignar IDs a las cartas del mazo
+        foreach (DeckSlot slot in deck.Slots)
+        {
+            if (slot.Id == 0)
+                slot.Id = _store.NextDeckSlotId();
+
+            slot.Deck = deck;
+            slot.DeckId = deck.Id;
+        }
 
         _store.Decks.Add(deck);
 
@@ -79,14 +92,55 @@ public class InMemoryDeckDao : IDeckDao
 
     public void Update(Deck deck)
     {
-        Deck deck_memoria = _store.Decks.FirstOrDefault(c => c.Id == deck.Id);
+        if (deck == null)
+            return;
 
-        if (deck_memoria != null)
+        Deck deck_memoria = _store.Decks.FirstOrDefault(d => d.Id == deck.Id);
+
+        if (deck_memoria == null)
+            return;
+
+        int id = deck_memoria.Id;
+
+        // Actualizar los datos del mazo
+        deck_memoria.Name = deck.Name;
+        deck_memoria.HeroId = deck.HeroId;
+        deck_memoria.AspectId = deck.AspectId;
+        deck_memoria.ImagePath = deck.ImagePath;
+        deck_memoria.DateCreation = deck.DateCreation;
+        deck_memoria.DateUpdate = deck.DateUpdate;
+
+        // Actualizar las cartas
+        deck_memoria.Slots.Clear();
+
+        foreach (DeckSlot slot in deck.Slots)
         {
-            // Actualizar las propiedades
-            deck_memoria = deck;
-
-            _store.Link();
+            deck_memoria.Slots.Add(new DeckSlot
+            {
+                Id = slot.Id == 0 ? _store.NextDeckSlotId() : slot.Id,
+                DeckId = id,
+                Deck = deck_memoria,
+                CardId = slot.CardId,
+                Card = slot.Card,
+                Quantity = slot.Quantity
+            });
         }
+
+        _store.Link();
+    }
+
+    public void Delete(Deck deck)
+    {
+        if (deck == null)
+            return;
+
+        Deck deck_memoria = _store.Decks.FirstOrDefault(d => d.Id == deck.Id);
+
+        if (deck_memoria == null)
+            return;
+
+        _store.Decks.Remove(deck_memoria);
+
+        _store.Link();
     }
 }
