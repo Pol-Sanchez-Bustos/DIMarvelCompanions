@@ -130,7 +130,7 @@ public partial class DecksPage : Page
 
     private void btEdit_Click(object sender, RoutedEventArgs e)
     {
-
+        NavigationService.Navigate(new NewDeck(lsvDecks.SelectedItem as Deck));
     }
 
     private void btDelete_Click(object sender, RoutedEventArgs e)

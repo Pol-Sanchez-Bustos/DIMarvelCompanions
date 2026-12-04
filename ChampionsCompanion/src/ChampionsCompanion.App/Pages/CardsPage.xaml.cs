@@ -35,7 +35,7 @@ public partial class CardsPage : Page
         }
 
 
-        cards = AppServices.Cards.GetAll();
+       
         dtgCards.ItemsSource = cards;
         lsvCards.ItemsSource = cards;
 
